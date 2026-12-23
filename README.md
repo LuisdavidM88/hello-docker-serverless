@@ -89,13 +89,13 @@ En la función no hay servidor ni puerto en el código. Solo se declara la ruta 
 
 ### ¿Qué fue más rápido de implementar y desplegar?
 
-La función fue más rápida de escribir, porque no tuve que levantar un servidor ni preparar un Dockerfile. Para desplegar fue más rápido el contenedor, ya que entre construir y publicar pasó cerca de un minuto y medio, y la imagen quedó disponible para cualquiera. Con la función no llegué a ese punto, porque dependía de una cuenta en la nube que no pude usar.
+El contenedor fue más rápido. Docker ya estaba instalado, y entre construir, ejecutar y publicar pasó cerca de un minuto y medio, con la imagen disponible para cualquiera. Para la función primero tuve que instalar Core Tools, que por sí solo tardó 145 segundos, y no llegué a desplegarla porque dependía de una cuenta en la nube que no pude usar. Si la herramienta ya estuviera instalada, la función quedaría lista en local en unos 7 segundos, sin construir ninguna imagen.
 
 ### ¿Qué complejidad encontré en cada tecnología?
 
-En el contenedor lo más complejo fue entender el Dockerfile, sobre todo el orden de las instrucciones. Si se copian primero las dependencias, la segunda construcción baja de 20,8 a 1,5 segundos. También tuve un conflicto con el puerto 8080, que ya lo usaba el gateway de mi proyecto final, y tuve que detener ese contenedor para hacer la prueba.
+En el contenedor lo más complejo fue entender el Dockerfile, sobre todo el orden de las instrucciones. Docker reutiliza las capas que no cambiaron, y por eso la segunda construcción bajó de 20,8 a 1,5 segundos. Copiar primero las dependencias sirve para no instalarlas de nuevo cuando solo cambia el código. También tuve un conflicto con el puerto 8080, que ya lo usaba el gateway de mi proyecto final, y tuve que detener ese contenedor para hacer la prueba.
 
-En la función el código fue lo más simple. La dificultad estuvo alrededor, en instalar Core Tools, en entender que la ruta lleva el prefijo `/api` y en la suscripción de Azure. Además, el contenedor corre igual en cualquier equipo con Docker, mientras que la función depende de las herramientas de su proveedor.
+En la función el código es más corto, porque no levanta un servidor. La dificultad estuvo alrededor. Me costó entender que la ruta lleva el prefijo `/api`, que no aparece en el código, y no pude usar la suscripción de Azure. Además, el contenedor corre igual en cualquier equipo con Docker, mientras que la función depende de las herramientas de su proveedor.
 
 ### Limitaciones de la función
 
@@ -145,6 +145,8 @@ Es la misma combinación que uso en mi proyecto final, donde los microservicios 
 ## 4. Declaración de uso de IA
 
 Usé Claude (Anthropic) como apoyo para escribir el código, el Dockerfile y los comandos de prueba, para calcular los costos y para redactar un borrador de este documento. Los comandos se ejecutaron en mi computador, y los tiempos y las capturas son de esa ejecución.
+
+Por criterio propio probé primero la ruta de Azure. Como la suscripción estaba deshabilitada, decidí no pasarla a pago por uso y terminar con la ruta local, que la guía permite.
 
 ## Referencias
 
