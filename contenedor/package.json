@@ -1,0 +1,13 @@
+{
+  "name": "hello-contenedor",
+  "version": "1.0.0",
+  "description": "Servicio GET /hello empaquetado en un contenedor",
+  "main": "servidor.js",
+  "scripts": {
+    "start": "node servidor.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "private": true
+}
