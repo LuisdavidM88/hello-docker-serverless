@@ -1,0 +1,13 @@
+{
+  "name": "hello-funcion",
+  "version": "1.0.0",
+  "description": "El mismo endpoint como función de Azure (modelo v4 de Node.js)",
+  "main": "src/functions/*.js",
+  "scripts": {
+    "start": "func start"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.17.1"
+  },
+  "private": true
+}
